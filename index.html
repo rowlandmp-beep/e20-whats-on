@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E20 &amp; the Wick: what’s on</title>
+<style>
+:root{--bg:#eef2f4;--ink:#14232b;--mid:#55676f;--line:#cfd9de;--accent:#0f7b8a;--on:#fff;--new:#f2b705;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1b21;--ink:#e6eef1;--mid:#9db0b8;--line:#25363e;--accent:#4fc3d3;--on:#0f1b21;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 12px;letter-spacing:-.01em}
+h2{font-size:1.05rem;margin:24px 0 4px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin:0 -16px;padding-inline:16px}
+.strip button{flex:0 0 auto;min-width:58px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--ink);font:inherit;text-align:center}
+.strip b{display:block;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.strip button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--ink);font:inherit;font-size:.9rem}
+.chips button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+ul{list-style:none;margin:0;padding:0}
+li{padding:10px 0;border-bottom:1px solid var(--line)}
+li a{color:var(--ink);font-weight:600;text-decoration:none}
+.sub{display:block;color:var(--mid);font-size:.88rem}
+.tag{margin-left:8px;font-weight:600;color:var(--accent)}
+.tag.so{color:var(--mid);text-decoration:line-through}
+.fresh{border-left:4px solid var(--new);padding-left:12px}
+summary{cursor:pointer;font-weight:600;margin-top:24px}
+.empty,.foot{color:var(--mid);font-size:.88rem}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>E20 &amp; the Wick: what’s on</h1>
+<div class="strip" id="strip" role="group" aria-label="Pick a day"></div>
+<div class="chips" id="chips" role="group" aria-label="Filters"></div>
+<section id="fresh" class="fresh" hidden><h2>New and on sale</h2><ul id="freshList"></ul></section>
+<h2 id="dayTitle"></h2>
+<ul id="list"></ul>
+<details id="ongoing"><summary id="ongoingTitle"></summary><ul id="ongoingList"></ul></details>
+<p class="foot" id="foot"></p>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const W={family:3,fitness:2,food:2,arts:1,music:0,other:0,nightlife:-2};
+const LBL={family:"Family & kids",food:"Food & drink",fitness:"Fitness",arts:"Arts & culture"};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const nice=(s,o)=>new Date(s+"T12:00").toLocaleDateString("en-GB",o);
+let data,day=iso(new Date()),cats=new Set(),free=false;
+
+fetch("events.json?"+Date.now()).then(r=>r.json()).then(d=>{data=d;init()})
+ .catch(()=>{$("#list").innerHTML='<li class="empty">Couldn’t load events. Try again in a minute.</li>'});
+
+function init(){
+  const strip=$("#strip");
+  for(let i=0;i<14;i++){const d=new Date();d.setDate(d.getDate()+i);const v=iso(d);
+    const b=document.createElement("button");b.dataset.d=v;
+    b.innerHTML=`${i?d.toLocaleDateString("en-GB",{weekday:"short"}):"Today"}<b>${d.getDate()}</b>`;
+    b.onclick=()=>{day=v;render()};strip.append(b)}
+  const chips=$("#chips");
+  Object.entries(LBL).forEach(([k,t])=>chips.append(chip(t,()=>toggle(cats,k),k)));
+  chips.append(chip("Free",()=>{free=!free;render()},"free"));
+  render();
+}
+function chip(t,fn,k){const b=document.createElement("button");b.textContent=t;b.dataset.k=k;b.onclick=fn;return b}
+function toggle(s,k){s.has(k)?s.delete(k):s.add(k);render()}
+const shown=e=>(cats.size?cats.has(e.cat):e.cat!=="nightlife")&&(!free||e.free);
+const tag=e=>e.status==="sold_out"?'<span class="tag so">Sold out</span>':e.status==="soon"?'<span class="tag">Tickets soon</span>':e.free?'<span class="tag">Free</span>':e.price?`<span class="tag">${esc(e.price)}</span>`:"";
+const row=(e,when)=>`<li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>${tag(e)}<span class="sub">${esc(e.venue)}${when?", "+esc(when):""}</span></li>`;
+const rank=(a,b)=>(W[b.cat]-W[a.cat])||a.title.localeCompare(b.title);
+
+function render(){
+  document.querySelectorAll("#strip button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d===day));
+  document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k==="free"?free:cats.has(b.dataset.k)));
+  const all=data.events.filter(shown);
+  const single=e=>e.start&&(!e.end||e.end===e.start);
+  const today=all.filter(e=>single(e)&&e.start===day).sort(rank);
+  $("#dayTitle").textContent=day===iso(new Date())?"Today":nice(day,{weekday:"long",day:"numeric",month:"long"});
+  $("#list").innerHTML=today.length?today.map(e=>row(e)).join(""):'<li class="empty">Nothing listed for this day with these filters. Check the ongoing list below.</li>';
+  const live=all.filter(e=>!single(e)&&(!e.start||(e.start<=day&&(!e.end||e.end>=day)))).sort(rank);
+  $("#ongoing").hidden=!live.length;
+  $("#ongoingTitle").textContent=`Ongoing and long-running (${live.length})`;
+  $("#ongoingList").innerHTML=live.map(e=>row(e,e.end?"until "+nice(e.end,{day:"numeric",month:"short"}):"")).join("");
+  const cutoff=iso(new Date(Date.now()-14*864e5));
+  const fresh=all.filter(e=>e.status&&e.status!=="sold_out"&&e.status!=="" &&(e.status==="soon"||(e.first_seen>data.baseline&&e.first_seen>=cutoff))).sort((a,b)=>b.first_seen.localeCompare(a.first_seen));
+  $("#fresh").hidden=!fresh.length;
+  $("#freshList").innerHTML=fresh.map(e=>row(e,e.start?nice(e.start,{weekday:"short",day:"numeric",month:"short"}):"")).join("");
+  const bad=Object.entries(data.sources).filter(([,v])=>v.error).map(([k])=>k);
+  $("#foot").textContent=`Updated ${nice(data.updated,{day:"numeric",month:"long"})}.`+(bad.length?` Not refreshed today: ${bad.join(", ")}.`:"");
+}
+</script>
+</body>
+</html>
