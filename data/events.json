@@ -1,0 +1,19 @@
+{
+ "updated": "2026-12-28",
+ "baseline": "2026-12-28",
+ "sources": {
+  "Olympic Park": {
+   "count": 0,
+   "error": "name 'default' is not defined"
+  },
+  "V&A East": {
+   "count": 0,
+   "error": "name 'default' is not defined"
+  },
+  "Sadler's Wells East": {
+   "count": 0,
+   "error": "name 'default' is not defined"
+  }
+ },
+ "events": []
+}
