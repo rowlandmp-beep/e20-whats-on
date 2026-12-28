@@ -106,7 +106,7 @@ def make_event(source, title, url, venue, text, start, end, default_cat="other")
         "start": start.isoformat() if start else None,
         "end": end.isoformat() if end else None,
         "price": price.group(0) if price else None, "free": free,
-        "status": status_of(text), "cat": category(title + " " + text, default),
+        "status": status_of(text), "cat": category(title + " " + text, default_cat),
     }
 
 
