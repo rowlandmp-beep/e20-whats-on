@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "baseline": "2026-12-28",
  "sources": {
   "Olympic Park": {
@@ -7,7 +7,7 @@
    "error": null
   },
   "V&A East": {
-   "count": 82,
+   "count": 83,
    "error": null
   },
   "Sadler's Wells East": {
@@ -87,172 +87,116 @@
    "first_seen": "2026-12-28"
   },
   {
-   "id": "911457f223d4",
+   "id": "21ba8c90bec1",
    "source": "Sadler's Wells East",
    "title": "Ebony Scrooge - ZooNation",
    "url": "https://www.sadlerswells.com/whats-on/ebony-scrooge-zoonation-2026/",
    "venue": "Sadler's Wells East",
-   "start": "2026-12-30",
+   "start": "2026-12-31",
    "end": "2027-01-03",
    "price": null,
    "free": false,
    "status": null,
    "cat": "arts",
-   "first_seen": "2026-12-31"
+   "first_seen": "2027-01-01"
   },
   {
-   "id": "cecb3d268c14",
+   "id": "8c63849f4431",
    "source": "Sadler's Wells East",
    "title": "Upcoming Events",
    "url": "https://www.sadlerswells.com/whats-on/",
    "venue": "Sadler's Wells East",
-   "start": "2026-12-30",
+   "start": "2026-12-31",
    "end": "2027-01-17",
    "price": null,
    "free": false,
    "status": null,
    "cat": "family",
-   "first_seen": "2026-12-31"
+   "first_seen": "2027-01-01"
   },
   {
-   "id": "dfd50a5382d8",
+   "id": "e24c359f3b62",
    "source": "V&A East",
    "title": "Access information",
    "url": "https://www.vam.ac.uk/info/access-at-east-storehouse/",
    "venue": "V&A East Storehouse",
-   "start": "2026-12-31",
+   "start": "2027-01-01",
    "end": null,
    "price": null,
    "free": true,
    "status": null,
    "cat": "arts",
-   "first_seen": "2026-12-31"
+   "first_seen": "2027-01-01"
   },
   {
-   "id": "f51c64320e9f",
+   "id": "abc079bbea6b",
    "source": "V&A East",
    "title": "New Special event A Parliament of Things Saturday, 16 January 2027 V&A East Museum Free",
    "url": "https://www.vam.ac.uk/event/gWegRpB4JBP/a-parliament-of-things-jan-2027",
    "venue": "V&A East Museum",
-   "start": "2026-12-31",
+   "start": "2027-01-01",
    "end": null,
    "price": null,
    "free": true,
    "status": null,
    "cat": "arts",
-   "first_seen": "2026-12-31"
+   "first_seen": "2027-01-01"
   },
   {
-   "id": "a72b9a533c13",
-   "source": "V&A East",
-   "title": "New Special event Shahed Saleem: Where Are You Really From? Saturday, 23 January 2027 V&A East Storehouse Free",
-   "url": "https://www.vam.ac.uk/event/47GMb87LW7/shahed-saleem-where-are-you-really-from-jan-2027",
-   "venue": "V&A East Storehouse",
-   "start": "2026-12-31",
-   "end": null,
-   "price": null,
-   "free": true,
-   "status": null,
-   "cat": "arts",
-   "first_seen": "2026-12-31"
-  },
-  {
-   "id": "3428549589f5",
+   "id": "fa24b91d26c1",
    "source": "V&A East",
    "title": "Plan your visit",
    "url": "https://www.vam.ac.uk/east/storehouse/visit",
    "venue": "V&A East Storehouse",
-   "start": "2026-12-31",
+   "start": "2027-01-01",
    "end": null,
    "price": null,
    "free": true,
    "status": null,
    "cat": "arts",
-   "first_seen": "2026-12-31"
+   "first_seen": "2027-01-01"
   },
   {
-   "id": "713535dfb3fa",
+   "id": "fe8a7894f2e5",
    "source": "V&A East",
    "title": "Plan your visit",
    "url": "https://www.vam.ac.uk/east/museum/visit",
    "venue": "V&A East Museum",
-   "start": "2026-12-31",
+   "start": "2027-01-01",
    "end": null,
    "price": null,
    "free": true,
    "status": null,
    "cat": "arts",
-   "first_seen": "2026-12-31"
+   "first_seen": "2027-01-01"
   },
   {
-   "id": "ac6c51ac786e",
+   "id": "86e5c9f08efa",
    "source": "V&A East",
    "title": "This week",
    "url": "https://www.vam.ac.uk/whatson",
    "venue": "V&A East Storehouse",
-   "start": "2026-12-31",
+   "start": "2027-01-01",
    "end": null,
    "price": null,
    "free": true,
    "status": null,
    "cat": "arts",
-   "first_seen": "2026-12-31"
+   "first_seen": "2027-01-01"
   },
   {
-   "id": "a34dc8b3868e",
+   "id": "07afe178aad6",
    "source": "V&A East",
    "title": "Upcoming Exhibition South Asia Now: Fashion. Art. Design. Opens Saturday, 24 April 2027 V&A East Museum Tickets available soon",
    "url": "https://www.vam.ac.uk/exhibitions/south-asia-now-fashion-art-design",
    "venue": "V&A East Museum",
-   "start": "2026-12-31",
+   "start": "2027-01-01",
    "end": null,
    "price": null,
    "free": false,
    "status": "soon",
    "cat": "arts",
-   "first_seen": "2026-12-31"
-  },
-  {
-   "id": "88de789602e0",
-   "source": "V&A East",
-   "title": "by Day",
-   "url": "https://www.vam.ac.uk/whatson/2026/12/31/day",
-   "venue": "V&A East Storehouse",
-   "start": "2026-12-31",
-   "end": null,
-   "price": null,
-   "free": true,
-   "status": null,
-   "cat": "arts",
-   "first_seen": "2026-12-28"
-  },
-  {
-   "id": "b6883ff7c507",
-   "source": "V&A East",
-   "title": "by Month",
-   "url": "https://www.vam.ac.uk/whatson/2026/12/31/month",
-   "venue": "V&A East Storehouse",
-   "start": "2026-12-31",
-   "end": null,
-   "price": null,
-   "free": true,
-   "status": null,
-   "cat": "arts",
-   "first_seen": "2026-12-28"
-  },
-  {
-   "id": "5b2e6eab3964",
-   "source": "V&A East",
-   "title": "by Week",
-   "url": "https://www.vam.ac.uk/whatson/2026/12/31/week",
-   "venue": "V&A East Storehouse",
-   "start": "2026-12-31",
-   "end": null,
-   "price": null,
-   "free": true,
-   "status": null,
-   "cat": "arts",
-   "first_seen": "2026-12-28"
+   "first_seen": "2027-01-01"
   },
   {
    "id": "3cb1460a933e",
@@ -1165,6 +1109,62 @@
    "first_seen": "2026-12-31"
   },
   {
+   "id": "c5777f96e7fd",
+   "source": "V&A East",
+   "title": "New Workshop V&A East Schools and Colleges: In-person workshops (Spring 2027) Thursday, 21 January 2027 – Thursday, 25 March 2027 V&A East Storehouse £150.00 More info",
+   "url": "https://www.vam.ac.uk/event/OwlegwYVa1/sto-schools-colleges-in-person-workshops-spring-2027",
+   "venue": "V&A East Storehouse",
+   "start": "2027-01-21",
+   "end": null,
+   "price": "£150.00",
+   "free": false,
+   "status": "on_sale",
+   "cat": "arts",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "id": "f7e2139d991a",
+   "source": "V&A East",
+   "title": "by Day",
+   "url": "https://www.vam.ac.uk/whatson/2027/01/21/day",
+   "venue": "V&A East Storehouse",
+   "start": "2027-01-21",
+   "end": null,
+   "price": null,
+   "free": true,
+   "status": null,
+   "cat": "arts",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "id": "8629d805d394",
+   "source": "V&A East",
+   "title": "by Month",
+   "url": "https://www.vam.ac.uk/whatson/2027/01/21/month",
+   "venue": "V&A East Storehouse",
+   "start": "2027-01-21",
+   "end": null,
+   "price": null,
+   "free": true,
+   "status": null,
+   "cat": "arts",
+   "first_seen": "2027-01-01"
+  },
+  {
+   "id": "e1fcf2f151e7",
+   "source": "V&A East",
+   "title": "by Week",
+   "url": "https://www.vam.ac.uk/whatson/2027/01/21/week",
+   "venue": "V&A East Storehouse",
+   "start": "2027-01-21",
+   "end": null,
+   "price": null,
+   "free": true,
+   "status": null,
+   "cat": "arts",
+   "first_seen": "2027-01-01"
+  },
+  {
    "id": "72992e2dbda4",
    "source": "Olympic Park",
    "title": "Monster Jam®",
@@ -1359,6 +1359,20 @@
    "status": "on_sale",
    "cat": "family",
    "first_seen": "2026-12-28"
+  },
+  {
+   "id": "084d54256613",
+   "source": "V&A East",
+   "title": "Featured Display David Bowie Centre Now open V&A East Storehouse £5.00",
+   "url": "https://www.vam.ac.uk/exhibitions/david-bowie-centre",
+   "venue": "V&A East Storehouse",
+   "start": null,
+   "end": null,
+   "price": "£5.00",
+   "free": false,
+   "status": "on_sale",
+   "cat": "arts",
+   "first_seen": "2027-01-01"
   },
   {
    "id": "d07f1fdaf461",
